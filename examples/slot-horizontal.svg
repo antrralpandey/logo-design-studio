@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 388 96">
+  <title>Slot horizontal lettering study</title>
+  <g fill="#d75d39">
+    <path d="M8 8H88V26H26V45L8 63ZM88 88H8V70H70V51L88 33Z"/>
+    <path d="M30 65L49 31H66L47 65Z"/>
+  </g>
+  <g fill="#193d32">
+    <path d="M167 32Q158 25 144 25Q130 25 130 33Q130 38 149 41Q173 45 173 62Q173 84 143 84Q123 84 112 73L120 61Q130 70 144 70Q157 70 157 63Q157 57 140 54Q114 50 114 34Q114 12 144 12Q163 12 175 21Z"/>
+    <path d="M184 14H200V68H235V82H184Z"/>
+    <path fill-rule="evenodd" d="M273 12A36 36 0 1 1 273 84A36 36 0 1 1 273 12ZM273 26A20 22 0 1 0 273 70A20 22 0 1 0 273 26Z"/>
+    <path d="M312 14H379V28H354V82H337V28H312Z"/>
+  </g>
+</svg>
