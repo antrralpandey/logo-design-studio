@@ -1,0 +1,747 @@
+<!doctype html>
+<html lang="hi">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light" />
+    <link rel="icon" href="data:," />
+    <title>Logo Design Studio kese use karein</title>
+    <meta
+      name="description"
+      content="Logo Design Studio skill ko step by step apply karne ka asaan tareeka: file download karo, AI chat me attach karo, prompt paste karo, aur 16 px test ke saath final logo lo."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,500;1,6..72,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --cream: #f7f1e3;
+        --paper: #fdfaf1;
+        --green: #0c3a2d;
+        --green-2: #14503d;
+        --orange: #e85a2e;
+        --orange-soft: #fbe3d3;
+        --ink: #17382c;
+        --muted: #5d7166;
+        --line: rgba(12, 58, 45, 0.18);
+        --radius: 20px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--cream);
+        color: var(--ink);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        font-size: 17px;
+        line-height: 1.6;
+        -webkit-font-smoothing: antialiased;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 24px; }
+      a { color: var(--green-2); }
+      code, .mono { font-family: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        display: grid;
+        grid-template-columns: 1.12fr 0.88fr;
+        gap: 48px;
+        align-items: center;
+        padding: 56px 0 44px;
+      }
+      .brandmark {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 13px;
+        letter-spacing: 0.22em;
+        color: var(--green);
+        margin: 0 0 26px;
+      }
+      .slashes { display: inline-flex; gap: 4px; }
+      .slashes i {
+        display: block;
+        width: 7px;
+        height: 20px;
+        background: var(--orange);
+        transform: skewX(-24deg);
+      }
+      h1 {
+        margin: 0;
+        font-size: clamp(40px, 6.2vw, 68px);
+        line-height: 1.04;
+        letter-spacing: -0.02em;
+        font-weight: 700;
+        color: var(--green);
+      }
+      h1 .studio {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+        letter-spacing: -0.01em;
+      }
+      h1 .ask { display: block; font-size: 0.62em; margin-top: 10px; letter-spacing: -0.015em; }
+      .subtitle {
+        margin: 22px 0 0;
+        font-size: clamp(18px, 2.4vw, 22px);
+        color: var(--ink);
+      }
+      .hero-note { margin: 12px 0 0; color: var(--muted); max-width: 52ch; }
+      .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .btn {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        min-height: 48px;
+        padding: 12px 22px;
+        border-radius: 999px;
+        font-weight: 600;
+        font-size: 16px;
+        text-decoration: none;
+        border: 1.5px solid var(--green);
+        transition: background 0.15s ease, color 0.15s ease, transform 0.15s ease;
+      }
+      .btn:active { transform: translateY(1px); }
+      .btn-solid { background: var(--green); color: var(--cream); }
+      .btn-solid:hover { background: var(--green-2); }
+      .btn-ghost { background: transparent; color: var(--green); }
+      .btn-ghost:hover { background: rgba(12, 58, 45, 0.07); }
+      .btn .arrow { color: var(--orange); font-weight: 700; }
+      .btn-solid .arrow { color: #ffb08a; }
+      .hero-figure { margin: 0; }
+      .hero-figure img {
+        display: block;
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius);
+      }
+      .hero-figure figcaption {
+        margin-top: 12px;
+        font-size: 14px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      /* ---------- Method chooser ---------- */
+      .chooser {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        padding: 8px 0 12px;
+      }
+      .chooser a {
+        display: block;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+        text-decoration: none;
+        color: var(--ink);
+        transition: border-color 0.15s ease, transform 0.15s ease;
+      }
+      .chooser a:hover { border-color: var(--green); transform: translateY(-2px); }
+      .chooser .tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12px;
+        letter-spacing: 0.18em;
+        color: var(--orange);
+        font-weight: 500;
+      }
+      .chooser h2 { margin: 8px 0 6px; font-size: 21px; color: var(--green); letter-spacing: -0.01em; }
+      .chooser p { margin: 0; color: var(--muted); font-size: 15.5px; }
+      .chooser .go { margin-top: 14px; font-weight: 600; color: var(--green-2); font-size: 15.5px; }
+      .chooser .go span { color: var(--orange); }
+
+      /* ---------- Sections ---------- */
+      section.method { padding: 52px 0 8px; scroll-margin-top: 20px; }
+      .method-head { border-top: 1.5px solid var(--green); padding-top: 30px; }
+      .method-head .tag {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        letter-spacing: 0.2em;
+        color: var(--orange);
+        font-weight: 500;
+      }
+      .method-head h2 {
+        margin: 10px 0 8px;
+        font-size: clamp(28px, 4vw, 38px);
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: var(--green);
+      }
+      .method-head h2 .it {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+      }
+      .method-head p { margin: 0; color: var(--muted); max-width: 62ch; }
+
+      /* ---------- Steps ---------- */
+      ol.steps { list-style: none; margin: 34px 0 0; padding: 0; counter-reset: step; }
+      ol.steps > li {
+        counter-increment: step;
+        position: relative;
+        padding: 0 0 30px 68px;
+      }
+      ol.steps > li::before {
+        content: counter(step);
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 44px;
+        height: 44px;
+        border-radius: 50%;
+        background: var(--green);
+        color: var(--cream);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      ol.steps > li::after {
+        content: "";
+        position: absolute;
+        left: 21.5px;
+        top: 52px;
+        bottom: 4px;
+        width: 1.5px;
+        background: var(--line);
+      }
+      ol.steps > li:last-child::after { display: none; }
+      ol.steps h3 { margin: 6px 0 6px; font-size: 19px; color: var(--green); letter-spacing: -0.01em; }
+      ol.steps p { margin: 0; color: var(--ink); max-width: 64ch; }
+      ol.steps p + p { margin-top: 8px; }
+      .chip {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.88em;
+        background: rgba(12, 58, 45, 0.08);
+        border: 1px solid var(--line);
+        border-radius: 7px;
+        padding: 1px 7px;
+        white-space: nowrap;
+      }
+      .say {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 0.92em;
+        color: var(--green-2);
+        font-weight: 500;
+      }
+      .inline-link { font-weight: 600; text-underline-offset: 3px; }
+      ul.checks { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+      ul.checks li { position: relative; padding-left: 30px; }
+      ul.checks li::before {
+        content: "✓";
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 21px;
+        height: 21px;
+        border-radius: 50%;
+        background: var(--orange-soft);
+        color: var(--orange);
+        font-size: 13px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* ---------- Code / prompt block ---------- */
+      .codeblock {
+        margin: 18px 0 6px;
+        background: var(--green);
+        border-radius: var(--radius);
+        overflow: hidden;
+      }
+      .codeblock-head {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 14px;
+        padding: 14px 18px;
+        border-bottom: 1px solid rgba(247, 241, 227, 0.18);
+      }
+      .codeblock-head .label {
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 12.5px;
+        letter-spacing: 0.16em;
+        color: rgba(247, 241, 227, 0.75);
+        white-space: nowrap;
+      }
+      .copy-btn {
+        appearance: none;
+        border: 0;
+        cursor: pointer;
+        min-height: 40px;
+        padding: 9px 18px;
+        border-radius: 999px;
+        background: var(--orange);
+        color: #fff7ee;
+        font-family: inherit;
+        font-size: 15px;
+        font-weight: 700;
+        transition: background 0.15s ease;
+        flex-shrink: 0;
+      }
+      .copy-btn:hover { background: #f2663a; }
+      .copy-btn.done { background: #2e7d5b; }
+      .codeblock pre {
+        margin: 0;
+        padding: 20px 22px 24px;
+        overflow-x: auto;
+        color: #f3ecdb;
+        font-family: "IBM Plex Mono", ui-monospace, monospace;
+        font-size: 14.5px;
+        line-height: 1.75;
+        white-space: pre-wrap;
+        word-break: break-word;
+      }
+      .codeblock pre .ph { color: #ffb08a; }
+
+      /* ---------- Note box ---------- */
+      .note {
+        margin: 26px 0 0;
+        background: var(--orange-soft);
+        border-radius: var(--radius);
+        padding: 22px 26px;
+        display: flex;
+        gap: 16px;
+        align-items: flex-start;
+      }
+      .note .mark {
+        flex-shrink: 0;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: var(--orange);
+        color: #fff7ee;
+        font-weight: 700;
+        font-size: 19px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-top: 2px;
+      }
+      .note p { margin: 0; }
+      .note strong { color: var(--green); }
+
+      .manual-note {
+        margin: 26px 0 0;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 26px;
+      }
+      .manual-note h3 { margin: 0 0 8px; font-size: 17px; color: var(--green); }
+      .manual-note p { margin: 0; color: var(--ink); }
+      .manual-note .path {
+        display: block;
+        margin-top: 12px;
+        font-family: "IBM Plex Mono", monospace;
+        font-size: 14px;
+        background: rgba(12, 58, 45, 0.06);
+        border-radius: 10px;
+        padding: 12px 16px;
+        white-space: normal;
+        word-break: break-all;
+        line-height: 1.7;
+      }
+
+      /* ---------- Mistakes ---------- */
+      section.mistakes { padding: 56px 0 8px; }
+      .mistake-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 16px;
+        margin-top: 30px;
+      }
+      .mistake {
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: var(--radius);
+        padding: 22px 24px;
+      }
+      .mistake .x {
+        width: 30px;
+        height: 30px;
+        border-radius: 50%;
+        background: var(--orange-soft);
+        color: var(--orange);
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin-bottom: 12px;
+      }
+      .mistake h3 { margin: 0 0 6px; font-size: 17.5px; color: var(--green); }
+      .mistake p { margin: 0; color: var(--muted); font-size: 15.5px; }
+
+      /* ---------- Footer ---------- */
+      footer {
+        margin-top: 64px;
+        border-top: 1.5px solid var(--green);
+        padding: 30px 0 44px;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 14px 28px;
+        align-items: center;
+        justify-content: space-between;
+      }
+      footer .f-brand { font-weight: 700; color: var(--green); }
+      footer .f-brand .studio {
+        font-family: "Newsreader", Georgia, serif;
+        font-style: italic;
+        font-weight: 600;
+      }
+      footer p { margin: 0; color: var(--muted); font-size: 15px; }
+      footer a { font-weight: 600; text-underline-offset: 3px; padding: 6px 0; display: inline-block; }
+
+      /* ---------- Mobile ---------- */
+      @media (max-width: 820px) {
+        body { font-size: 16.5px; }
+        .wrap { padding: 0 20px; }
+        .hero { grid-template-columns: 1fr; gap: 34px; padding: 38px 0 34px; }
+        .hero-figure { max-width: 440px; }
+        .chooser { grid-template-columns: 1fr; }
+        .mistake-grid { grid-template-columns: 1fr; }
+        ol.steps > li { padding-left: 58px; }
+        ol.steps > li::before { width: 40px; height: 40px; font-size: 16px; }
+        ol.steps > li::after { left: 19.5px; top: 48px; }
+        .chip { white-space: normal; word-break: break-all; }
+        .codeblock pre { font-size: 13.5px; padding: 18px 18px 22px; }
+        .note, .manual-note { padding: 20px; }
+        .hero-actions .btn { flex: 1 1 auto; justify-content: center; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="wrap">
+      <!-- ================= Hero ================= -->
+      <header class="hero">
+        <div>
+          <p class="brandmark">
+            <span class="slashes" aria-hidden="true"><i></i><i></i><i></i></span>
+            AGENT SKILL
+          </p>
+          <h1>
+            Logo Design <span class="studio">Studio</span>
+            <span class="ask">kese use karein?</span>
+          </h1>
+          <p class="subtitle">From the first brief to the 16&nbsp;px test.</p>
+          <p class="hero-note">
+            Ye ek logo design skill hai AI agents ke liye. Neeche step by step
+            process diya hai: file download karo, apne AI chat me attach karo,
+            prompt paste karo, bas. Coding aani zaroori nahi hai.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-solid" href="https://github.com/antrralpandey/logo-design-studio" target="_blank" rel="noopener">
+              GitHub repo kholo <span class="arrow" aria-hidden="true">→</span>
+            </a>
+            <a class="btn btn-ghost" href="https://antrralpandey.github.io/logo-design-studio/" target="_blank" rel="noopener">
+              Live demo dekho <span class="arrow" aria-hidden="true">→</span>
+            </a>
+          </div>
+        </div>
+        <figure class="hero-figure">
+          <img
+            src="data:image/png;base64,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f29Jqm1s0AOvvKLdTjpZk887T8nx8Xr5hhuUEMM5JkBvECaAj+qbmjTznnu1zdRjNe6II/XPyy9XtCdSHrdbc4r+eMvqsvLVkqRfi4q6/f/zl5TK29Kq7D+9NOKP9eeU3DT7SV3+wIOa/PvLOv0RJx99950OOHuGRh16mHY98SQ9+vrrGlNQoDkbvB133f0r17zFizc6p2XOoiJlp/f+qEVDU6OS4+I3ujzx98vqGxt7/P86Ozt1yf336+A99tC2I0f2aQ38kRATq6mTJiozNbVrji/mrHvLdGpSonbfdpuAzQIEE8IE8MFe22+vTx98QDGRUd0uP27//fVLcbHKVq/uuuybufPU7G3R6D/tmzF8yBB5ItxavGx5r+eorW/QtY88qruef16StOj3c05KV65SxxbeMrs5T199lf71p/M0slLT9H877qi3vvi82+WffP+DRubmbhRCYwsKtHjFil7PsKB0qcYVFio+Oqbb5TuPH6fFK1ZsdtOynxYs1EsffKiZ06b1+vv7q7OzU9effroO3G3XbpfXNzZIklyBfIsSEEQIE8AHX/8yVwmxsbrzvHOVPyhbSXGxmn7kETpq4n665pFHul23pqFe97/yii458QT93192VHx0jCaMHKG7zz9Pc4uL9cWcOb2e49t58/TAK690u6yorEyzHn98i3t5bM6nP/2kGVOP1gG77abE2DiNKyjQs9dere/n/6b3vvq623UffO1VJcTG6ZazztLgjAylJiXqtClTdMBuu+mBl1/t9QwvfPCBXC7pvosu0IihQ5WalKhpBx6oqRMn6qFXX9vi/3/No48qKSGux68NHzJE4wsLlT8oW5I0Oj9f4wsLlZPR+6NXtY0NevXjT3TW0Ufp77vsqqT4OBXk5Oi2Geeoqq5en/zwfa9vGwhlbLAG+KChuUlHXDRTt50zQ58/8pAkqaK6WmfedJM++f6Hja5/4xNPKCI8XA9cNFOeCLck6dMff9SZN9+qdgM33brvpZeVEBun22fMUFTkuq3b3/nyS8249baNgqeiqlpHXTxTN0+frm8ef0ySVFVXrwvvultvfv5Zr2dYXVmpoy+5VLdMn66P779P0rof/rc89ZQeff31Lf7/5WvX6o5nn9OFxx230df+vPPri7NmSdp451d/nX/Hnbr636fq7gvOk8e97nH+bckSHXXxTOM/fgAwlZW06za9/zULCEFZqWmKjHBr6apVW4wMT4RbgzMyVV1XZ9xurz2JivQoJy1da6qqN9qzpSfpycmKj4nR0lUr1dLa1m9zZKWmKTYqUqX9fLsDJSYyStnpaaptbNSqP+0HA8A/hAkAADAG55gAAABjECYAAMAYhAkAADAGYQIAAIxBmAAAAGMQJgAAwBiECQAAMAZhAgAAjEGYAAAAYxAmAADAGIQJAAAwBmECAACMQZgAAABjECYAAMAYhAkAADAGYQIAAIxBmAAAAGMQJgAAwBiECQAAMAZhAgAAjEGYAAAAYxAmAADAGIQJAAAwBmECAACMQZgAAABjECYAAMAYhAkAADAGYQIAAIxBmAAAAGMQJgAAwBiECQAAMAZhAgAAjEGYAAAAYxAmAADAGIQJAAAwBmECAACMQZgAAABjECYAAMAYhAkAADAGYQIAAIxBmAAAAGMQJgAAwBiECQAAMAZhAgAAjEGYAAAAYxAmAADAGIQJAAAwBmECAACMQZgAAABjECYAAMAYhAkAADAGYQIAAIxBmAAAAGMQJgAAwBiECQAAMAZhAgAAjEGYAAAAYxAmAADAGP8fcY1W/ASkOy4AAAAZdEVYdFNvZnR3YXJlAHd3dy5pbmtzY2FwZS5vcmeb7jwaAAAAAElFTkSuQmCC"
+            alt="SLOT logo ka symbol study, deep green background par cream rang ka bada mark, beech me orange slash, aur aas-paas measurement grid lines"
+            width="550"
+            height="640"
+          />
+          <figcaption>Repo ki SLOT case study, wahi mark jo 16&nbsp;px par bhi padha jaata hai.</figcaption>
+        </figure>
+      </header>
+
+      <!-- ================= Method chooser ================= -->
+      <nav class="chooser" aria-label="Method chuno">
+        <a href="#method-1">
+          <span class="tag">METHOD 1 · SABSE EASY</span>
+          <h2>Chat me use karo</h2>
+          <p>Ek file download karke ChatGPT ya Claude jaise compatible AI chat me attach karo aur prompt paste karo. Koi install nahi.</p>
+          <p class="go">Steps dekho <span aria-hidden="true">↓</span></p>
+        </a>
+        <a href="#method-2">
+          <span class="tag">METHOD 2 · CODING AGENT</span>
+          <h2>Project me install karo</h2>
+          <p>Agar tum coding agent use karte ho to ek command se skill project me add ho jaati hai, file attach nahi karni padti.</p>
+          <p class="go">Steps dekho <span aria-hidden="true">↓</span></p>
+        </a>
+      </nav>
+
+      <!-- ================= Method 1 ================= -->
+      <section class="method" id="method-1">
+        <div class="method-head">
+          <span class="tag">METHOD 1 · CHAT ME</span>
+          <h2>Sabse easy tareeka: <span class="it">file attach, prompt paste</span></h2>
+          <p>
+            Kul 7 steps hain. Pehle 2 steps me file download hogi, phir chat me
+            attach karke prompt doge, aur agent research karke concepts banayega.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <h3>Repo kholo</h3>
+            <p>
+              <a class="inline-link" href="https://github.com/antrralpandey/logo-design-studio" target="_blank" rel="noopener">github.com/antrralpandey/logo-design-studio</a>
+              kholo. Yahi se skill ki file milegi.
+            </p>
+          </li>
+          <li>
+            <h3><span class="chip">logo-design-studio.md</span> file download karo</h3>
+            <p>
+              Repo me <span class="chip">logo-design-studio.md</span> file kholo aur
+              <strong>Download raw file</strong> button se use download kar lo.
+            </p>
+            <p>
+              Chat ke liye yahi single file hai. Iske andar pura skill hai.
+              Alag se <span class="chip">SKILL.md</span> dhoondhne ki zaroorat nahi hai.
+            </p>
+          </li>
+          <li>
+            <h3>Apne AI chat me nayi chat shuru karo</h3>
+            <p>
+              ChatGPT ya Claude, jo bhi compatible AI chat tum use karte ho,
+              wahan ek nayi chat shuru karo, taaki purani baatein beech me na aayein.
+            </p>
+          </li>
+          <li>
+            <h3>Download ki hui file attach karo</h3>
+            <p>
+              Chat box ke paas wale paperclip / attach button se
+              <span class="chip">logo-design-studio.md</span> file attach karo.
+              Ye step bhoolna mat. File hi agent ko batati hai ki logo kese banana hai.
+            </p>
+          </li>
+          <li>
+            <h3>Neeche wala prompt copy karke paste karo</h3>
+            <p>
+              Prompt copy karo, chat me paste karo, aur saath me apne brand ka
+              naam aur details bhi likh do. Phir send kar do.
+            </p>
+
+            <div class="codeblock">
+              <div class="codeblock-head">
+                <span class="label">COPY-PASTE PROMPT</span>
+                <button class="copy-btn" type="button" data-copy-target="prompt-text">Copy karo</button>
+              </div>
+              <pre id="prompt-text">Use $logo-design-studio.
+
+Act as a senior brand identity designer and creative director.
+
+Research the industry, competitors, target audience and visual identity before designing.
+
+Develop three completely different original logo concepts.
+
+Avoid generic AI aesthetics, stock icons and predictable industry symbols.
+
+Explain the design thinking behind every concept.
+
+Select and refine the strongest concept.
+
+Deliver professional logo variations, typography, colour palette, supporting graphics, SVG, transparent PNG and brand guidelines.</pre>
+            </div>
+          </li>
+          <li>
+            <h3>3 concepts me se pasand wala choose karo</h3>
+            <p>
+              Agent pehle brand aur competitors ki research karega, phir 3 bilkul
+              alag concepts dega. Jo pasand aaye, use choose karke reply karo,
+              jaise <span class="say">"Concept B final karo"</span>.
+            </p>
+          </li>
+          <li>
+            <h3>Final logo check karo, phir files lo</h3>
+            <p>Final karne se pehle ye 4 cheezein khud check kar lo:</p>
+            <ul class="checks">
+              <li>Logo <strong>16&nbsp;px</strong> par saaf padha ja raha hai ya nahi, favicon aur app icon itne hi chhote hote hain.</li>
+              <li><strong>Dark aur light</strong> dono background par theek dikh raha hai.</li>
+              <li>Brand ke <strong>naam ki spelling</strong> bilkul sahi hai.</li>
+              <li>Final files me <strong>SVG + transparent PNG</strong> dono mile hain.</li>
+            </ul>
+          </li>
+        </ol>
+
+        <div class="note">
+          <span class="mark" aria-hidden="true">!</span>
+          <p>
+            <strong>Sirf "logo banao" mat likho.</strong> Brand ka exact naam aur
+            logo kahan use hoga. Ye 2 cheezein doge to result bahut better aayega.
+            Agent ko jitni saaf brief milegi, concepts utne hi kaam ke honge.
+          </p>
+        </div>
+      </section>
+
+      <!-- ================= Method 2 ================= -->
+      <section class="method" id="method-2">
+        <div class="method-head">
+          <span class="tag">METHOD 2 · CODING AGENT KE LIYE</span>
+          <h2>Project me <span class="it">install</span> karke use karo</h2>
+          <p>
+            Agar tum apne project me coding agent use karte ho, to skill ek
+            command se install ho jaati hai. Phir har baar file attach nahi karni padti.
+          </p>
+        </div>
+
+        <ol class="steps">
+          <li>
+            <h3>Project folder me terminal kholo</h3>
+            <p>
+              Apne project ke folder me terminal kholo. Dhyaan rahe,
+              <strong>Node.js 22.20 ya usse naya</strong> version hona chahiye.
+            </p>
+          </li>
+          <li>
+            <h3>Ye command chalao</h3>
+            <p>Command copy karke terminal me paste karo aur Enter dabao:</p>
+            <div class="codeblock">
+              <div class="codeblock-head">
+                <span class="label">INSTALL COMMAND</span>
+                <button class="copy-btn" type="button" data-copy-target="cmd-text">Copy karo</button>
+              </div>
+              <pre id="cmd-text">npx skills add antrralpandey/logo-design-studio --skill logo-design-studio</pre>
+            </div>
+          </li>
+          <li>
+            <h3>Agent me wahi prompt paste karo</h3>
+            <p>
+              Upar Method 1 wala prompt hi agent me paste karo aur apni brand
+              details bhar do. Is method me <strong>file attach nahi karni</strong>, skill pehle se project me installed hai.
+            </p>
+          </li>
+        </ol>
+
+        <div class="manual-note">
+          <h3>Manual install karna hai to?</h3>
+          <p>
+            Repo ka <span class="chip">skills/logo-design-studio</span> pura folder
+            copy karke apne project ke
+            <span class="chip">.agents/skills/logo-design-studio/</span> me rakh do.
+            Folder ke andar ke subfolders bhi saath rakho, sirf ek file mat uthao.
+          </p>
+          <span class="path">skills/logo-design-studio/ &nbsp;→&nbsp; .agents/skills/logo-design-studio/</span>
+        </div>
+      </section>
+
+      <!-- ================= Mistakes ================= -->
+      <section class="mistakes">
+        <div class="method-head">
+          <span class="tag">DHYAAN DO</span>
+          <h2>Aam <span class="it">galtiyaan</span></h2>
+          <p>Ye 4 galtiyaan sabse zyada hoti hain. Pehle se pata ho to result pehli baar me hi better aata hai.</p>
+        </div>
+
+        <div class="mistake-grid">
+          <article class="mistake">
+            <span class="x" aria-hidden="true">✕</span>
+            <h3>File attach karna bhool jana</h3>
+            <p>
+              Chat method me file bina prompt adhura hai. Prompt bhejne se pehle
+              check kar lo ki <span class="chip">logo-design-studio.md</span> attach hui hai ya nahi.
+            </p>
+          </article>
+          <article class="mistake">
+            <span class="x" aria-hidden="true">✕</span>
+            <h3>Naam ki spelling galat dena</h3>
+            <p>
+              Brand name exact spelling ke saath likho. Ek letter galat gaya to
+              pura logo galat naam ke saath ban jayega, aur baad me pata chalega.
+            </p>
+          </article>
+          <article class="mistake">
+            <span class="x" aria-hidden="true">✕</span>
+            <h3>Sirf bada size dekhna</h3>
+            <p>
+              Bade size me har logo accha lagta hai. Favicon aur app icon
+              16&nbsp;px ke hote hain, wahi asli test hai. Chhota karke zaroor dekho.
+            </p>
+          </article>
+          <article class="mistake">
+            <span class="x" aria-hidden="true">✕</span>
+            <h3>Trademark check skip karna</h3>
+            <p>
+              Skill design banane me madad karta hai, lekin trademark clearance
+              alag se check karna padta hai. Logo final karke business me use
+              karne se pehle ye check kar lo.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- ================= Footer ================= -->
+      <footer>
+        <p class="f-brand">Logo Design <span class="studio">Studio</span></p>
+        <p>MIT license ke under open source hai.</p>
+        <p>
+          <a href="https://github.com/antrralpandey/logo-design-studio" target="_blank" rel="noopener">GitHub repo</a>
+          &nbsp;·&nbsp;
+          <a href="https://antrralpandey.github.io/logo-design-studio/" target="_blank" rel="noopener">Live demo</a>
+        </p>
+      </footer>
+    </main>
+
+    <script>
+      (function () {
+        function copyText(text) {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            return navigator.clipboard.writeText(text);
+          }
+          return new Promise(function (resolve, reject) {
+            var ta = document.createElement("textarea");
+            ta.value = text;
+            ta.setAttribute("readonly", "");
+            ta.style.position = "fixed";
+            ta.style.opacity = "0";
+            document.body.appendChild(ta);
+            ta.select();
+            try {
+              document.execCommand("copy");
+              resolve();
+            } catch (e) {
+              reject(e);
+            }
+            document.body.removeChild(ta);
+          });
+        }
+
+        document.querySelectorAll("[data-copy-target]").forEach(function (btn) {
+          var original = btn.textContent;
+          var timer = null;
+          btn.addEventListener("click", function () {
+            var target = document.getElementById(btn.getAttribute("data-copy-target"));
+            if (!target) return;
+            copyText(target.textContent.trim()).then(
+              function () {
+                btn.textContent = "Copy ho gaya ✓";
+                btn.classList.add("done");
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                  btn.textContent = original;
+                  btn.classList.remove("done");
+                }, 2200);
+              },
+              function () {
+                btn.textContent = "Copy nahi hua, text select karke copy karo";
+                clearTimeout(timer);
+                timer = setTimeout(function () {
+                  btn.textContent = original;
+                }, 3000);
+              }
+            );
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
