@@ -1,0 +1,4 @@
+interface:
+  display_name: "Logo Design Studio"
+  short_description: "Research brands, draw original logos and test graphics"
+  default_prompt: "Use $logo-design-studio to research my market, explore three distinct logo ideas and refine the strongest into a usable identity."
