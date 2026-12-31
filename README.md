@@ -8,6 +8,8 @@ An open-source **logo design skill for AI agents**. Research a brand, draw three
 
 ## Try it
 
+**Step by step apply process:** [Logo Design Studio kese use karein?](docs/how-to-use.md)
+
 From the project where you want to use the skill, run the [Skills CLI](https://github.com/vercel-labs/skills) with Node.js 22.20 or newer.
 
 ```sh
