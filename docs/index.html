@@ -1,0 +1,174 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#f8f4e9">
+<title>Will it read at 16 px? · Logo Design Studio</title>
+<meta name="description" content="Compare the same logo at 16, 24, 32 and 48 px. See how one clear pixel changes the mark. A hands-on study from Logo Design Studio.">
+<meta property="og:title" content="Will it read at 16 px? · Logo Design Studio">
+<meta property="og:description" content="Compare a sketch, a finished mark and a favicon. See how one pixel changes the result.">
+<meta property="og:type" content="website">
+<style>
+*{box-sizing:border-box}
+:root{--ink:#113c32;--paper:#f8f4e9;--clay:#a83514;--line:#b7c2b7;--muted:#455f55;--orange:#e24d28}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.55 system-ui,-apple-system,sans-serif}
+a{color:inherit;text-decoration-thickness:1px;text-underline-offset:4px}
+a:hover{color:var(--clay)}
+a:focus-visible,button:focus-visible{outline:3px solid #bf4119;outline-offset:4px}
+.wrap{max-width:1160px;width:91%;margin:auto}
+header,footer,.controls,.brand,.command,.links{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header,footer{padding:22px 0;border-bottom:1px solid var(--line);font-size:15px}
+.brand{gap:11px;font-size:19px;letter-spacing:-.6px;font-weight:730}
+.brand svg{width:36px;height:20px;flex:none}
+.tag,button,.measure,.label,.file,code{font-family:ui-monospace,"SFMono-Regular",Consolas,monospace}
+.tag{font-size:13px;letter-spacing:1.4px;color:var(--clay);text-transform:uppercase;font-weight:bold;margin-top:38px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(45px,6.6vw,87px);letter-spacing:-.065em;line-height:1.04;margin:8px 0 17px;font-weight:720}
+em{font-family:Georgia,serif;font-weight:400;letter-spacing:-.055em}
+.intro{max-width:750px;color:var(--muted);font-size:clamp(17px,1.7vw,21px)}
+.controls{margin:28px 0 16px;flex-wrap:wrap;gap:8px}
+.group{display:flex;gap:0;max-width:100%}
+button{min-height:44px;cursor:pointer;padding:8px 17px;background:transparent;border:1px solid var(--ink);font-size:15px;color:var(--ink);font-weight:600;border-radius:0}
+button+button{border-left:0}
+button:hover{background:#e6e9df}
+button[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.controls p,.detail,footer{font-size:14px;color:var(--muted)}
+.plate{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-block:1px solid var(--line);background:white}
+figure{margin:0;padding:22px 10px 16px;text-align:center;min-width:0}
+figure+figure{border-left:1px solid #d6dcd6}
+.label{color:var(--muted);font-size:14px;letter-spacing:.1px}
+.native{height:68px;display:grid;place-items:center;line-height:1}
+.lens{width:80%;max-width:192px;aspect-ratio:1;position:relative;margin:8px auto 15px}
+.lens img{display:block;width:100%;height:100%;image-rendering:crisp-edges;image-rendering:pixelated}
+.lens:after{content:"";position:absolute;inset:0;background-image:linear-gradient(90deg,rgba(105,125,112,.25) 1px,transparent 1px),linear-gradient(rgba(105,125,112,.25) 1px,transparent 1px);background-size:var(--step,6.25%) var(--step,6.25%);box-shadow:inset -1px -1px #b5c5b770}
+.measure{color:var(--clay);font-size:clamp(15px,1.7vw,22px);font-weight:bold;white-space:nowrap}
+.detail{margin:10px 0 24px;max-width:820px}
+.finding{display:grid;grid-template-columns:1fr 1.3fr;gap:30px;padding:28px 0 36px;border-top:1px solid var(--line)}
+h2{font-size:clamp(25px,3vw,36px);line-height:1.1;letter-spacing:-.04em}
+#result{max-width:585px}
+.install{background:var(--ink);color:var(--paper);padding:clamp(19px,4vw,44px)}
+.install p{max-width:700px;margin:14px 0 20px;color:#e2ece3}
+.command{background:#f8f4e9;color:var(--ink);padding:12px 14px;gap:12px}
+code{font-size:15px;overflow-wrap:anywhere;user-select:all}
+.command button{flex:none}
+.links{justify-content:flex-start;flex-wrap:wrap;margin-top:20px;font-size:15px}
+.links a:hover{color:#ffad86}
+.links a:focus-visible{outline-color:#ffad86}
+footer{flex-wrap:wrap;padding:20px 0 32px;border:0}
+@media(max-width:680px){
+ header{font-size:13px;padding:15px 0;gap:6px}.brand{font-size:16px;gap:7px}.brand svg{width:27px}
+ .tag{font-size:11px;margin-top:24px}
+ .controls{margin:20px 0 10px}.group{width:100%}.group button{flex:1;min-width:0;padding:8px 3px;font-size:14px}
+ .controls p,.detail,footer{font-size:13px}
+ figure{padding:13px 2px 9px}.label{font-size:clamp(11px,3vw,14px);letter-spacing:-.3px}
+ .lens{width:92%;margin:4px auto 8px}.measure{font-size:clamp(13px,3.6vw,18px)}
+ .finding{grid-template-columns:1fr;gap:10px;padding:20px 0 26px}.detail{margin-bottom:15px}
+ .install{font-size:15px}.command{align-items:stretch;flex-direction:column}code{font-size:14px}
+ .links{font-size:14px;gap:14px}footer{gap:6px}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+ <div class="brand"><svg aria-hidden="true" viewBox="0 0 62 31"><path fill="#e24d28" d="M0 31L14 0H26L12 31ZM18 31L32 0H44L30 31ZM36 31L50 0H62L48 31Z"/></svg>Logo Design Studio</div>
+ <a href="https://github.com/antrralpandey/logo-design-studio">GitHub ↗</a>
+</header>
+<main>
+<p class="tag">SLOT &nbsp; / &nbsp; A favicon study</p>
+<h1>Will it read at <em id="headline">16 px?</em></h1>
+<p class="intro">SLOT is a fictional shelving brand. Its symbol shows a board sliding between two rails. Look at the gap above the diagonal as you change the size.</p>
+<div class="controls">
+ <div class="group" role="group" aria-label="Rendered icon size">
+  <button type="button" data-size="16" aria-pressed="true">16 px</button>
+  <button type="button" data-size="24" aria-pressed="false">24 px</button>
+  <button type="button" data-size="32" aria-pressed="false">32 px</button>
+  <button type="button" data-size="48" aria-pressed="false">48 px</button>
+ </div>
+ <p>Actual size above &nbsp;·&nbsp; Magnified pixels below</p>
+</div>
+<div class="plate">
+ <figure data-name="joint-first" data-gap="2">
+  <figcaption class="label">First sketch</figcaption>
+  <div class="native"><img width="16" height="16" src="pixels/joint-first-16.png" alt="First sketch with a narrow gap"></div>
+  <div class="lens"><img src="pixels/joint-first-16.png" alt=""></div>
+  <div class="measure">0.33 px</div>
+ </figure>
+ <figure data-name="slot-ink" data-gap="5">
+  <figcaption class="label">Master</figcaption>
+  <div class="native"><img width="16" height="16" src="pixels/slot-ink-16.png" alt="Master symbol with an open gap"></div>
+  <div class="lens"><img src="pixels/slot-ink-16.png" alt=""></div>
+  <div class="measure">0.83 px</div>
+ </figure>
+ <figure data-name="slot-small" data-gap="6">
+  <figcaption class="label">Small icon</figcaption>
+  <div class="native"><img width="16" height="16" src="pixels/slot-small-16.png" alt="Small icon with grid-aligned rails"></div>
+  <div class="lens"><img src="pixels/slot-small-16.png" alt=""></div>
+  <div class="measure">1.00 px</div>
+ </figure>
+</div>
+<p class="detail">The orange numbers show the geometric gap. Multiply the gap in the original drawing by the chosen size and divide by 96. Each grid square represents one source pixel from an Inkscape export.</p>
+<noscript>Enable JavaScript to switch sizes. The 16 px comparison is shown above.</noscript>
+<div class="finding" aria-live="polite" aria-atomic="true">
+ <h2 id="observation">One white row matters.</h2>
+ <p id="result">At 16 px, the first sketch has a grey join. The small icon moves the rail and the diagonal onto whole pixels, leaving a full white row between them.</p>
+</div>
+<section class="install">
+ <h2>Try the process on your own logo.</h2>
+ <p>Use this agent skill to research the category, draw three directions and refine the strongest one. Install with the Skills CLI or use the single-file guide in chat.</p>
+ <div class="command"><code id="cmd">npx skills add antrralpandey/logo-design-studio --skill logo-design-studio</code><button type="button" id="copy" aria-live="polite">Copy</button></div>
+ <div class="links">
+  <a href="https://github.com/antrralpandey/logo-design-studio/blob/main/logo-design-studio.md">Chat edition ↗</a>
+  <a href="https://github.com/antrralpandey/logo-design-studio/blob/main/examples/briefs.md">Sample briefs ↗</a>
+  <a href="https://github.com/antrralpandey/logo-design-studio/blob/main/examples/slot-study.md">Read the case study ↗</a>
+ </div>
+</section>
+</main>
+<footer><span>Design study by <a href="https://github.com/antrralpandey">@antrralpandey</a></span><span>Logo Design Studio &nbsp; / &nbsp; MIT</span></footer>
+</div>
+<script>
+const notes = {
+  16: ["One white row matters.", "At 16 px, the first sketch has a grey join. The small icon moves the rail and the diagonal onto whole pixels, leaving a full white row between them."],
+  24: ["Half a pixel can soften an edge.", "The first sketch still allows just half a pixel. The master now has a gap of 1.25 px. Compare the edge above the diagonal with the small icon’s slightly wider opening."],
+  32: ["Look at the outer margin.", "At 32 px, the small icon leaves two pixels at the outer edges. The master leaves about 2.67 px. The extra space can help when the icon sits beside lettering."],
+  48: ["The first gap finally reaches 1 px.", "At 48 px, even the two-unit gap in the sketch spans one pixel. Judge the silhouette here, then return to 16 px to see which details survive."]
+};
+const buttons = document.querySelectorAll("[data-size]");
+const figures = document.querySelectorAll("[data-name]");
+function selectSize(size) {
+  for (const button of buttons) {
+    button.setAttribute("aria-pressed", String(Number(button.dataset.size) === size));
+  }
+  document.querySelector(".plate").style.setProperty("--step", (100 / size) + "%");
+  for (const figure of figures) {
+    const [native, enlarged] = figure.querySelectorAll("img");
+    const key = figure.dataset.name + "-" + size;
+    native.src = enlarged.src = "pixels/" + key + ".png";
+    native.width = native.height = size;
+    figure.querySelector(".measure").textContent = (size * Number(figure.dataset.gap) / 96).toFixed(2) + " px";
+  }
+  document.getElementById("headline").textContent = size + " px?";
+  document.getElementById("observation").textContent = notes[size][0];
+  document.getElementById("result").textContent = notes[size][1];
+}
+for (const button of buttons) button.addEventListener("click", () => selectSize(Number(button.dataset.size)));
+const copy = document.getElementById("copy");
+copy.addEventListener("click", async () => {
+  const cmd = document.getElementById("cmd");
+  try {
+    await navigator.clipboard.writeText(cmd.textContent);
+    copy.textContent = "Copied";
+  } catch {
+    const range = document.createRange();
+    range.selectNodeContents(cmd);
+    const selection = window.getSelection();
+    selection.removeAllRanges();
+    selection.addRange(range);
+    copy.textContent = "Copy selection";
+  }
+  setTimeout(() => { copy.textContent = "Copy"; }, 2300);
+});
+</script>
+</body>
+</html>
